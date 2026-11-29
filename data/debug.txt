@@ -15,7 +15,7 @@ ATTR: ''
   Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
 ATTR: ''
   Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-== accessories Gucci: 95 Artikel auf der Seite ==
+== accessories Gucci: 96 Artikel auf der Seite ==
 ATTR: ''
   Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
 ATTR: ''
