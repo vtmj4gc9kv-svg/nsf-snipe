@@ -1,34 +1,116 @@
-== clothing Prada: 96 Artikel auf der Seite ==
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=False Zustand=None Preis=None -> None
-== accessories Gucci: 96 Artikel auf der Seite ==
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
-ATTR: ''
-  Marke='' brand_ok=False kw_ok=False Groesse='' size_ok=True Zustand=None Preis=None -> None
+== clothing Prada | URL: https://www.vinted.de/catalog?search_text=Prada&order=newest_first&price_to=100 | Titel: Artikel | Vinted ==
+Body: Weiter zum Inhalt | Katalog | Registrieren | Einloggen | Artikel verkaufen | DE | Damen | Herren |
+Designerartikel | Kinder | Home | Elektronik | Bücher & andere Medien | Hobby- & Sammlerartikel | Sport |
+Werbung | ‌ |  | Artikel | Kategorie | Größe | Marke | Zustand | Farbe | Preis | Material | Sor
+Artikel-Links: 156
+-- Artikel 1 --
+attrs: {"href": "/items/11023115669-borse?referrer=catalog", "class": "NoC3Da_new-item-box__overlay
+NoC3Da_new-item-box__overlay--clickable", "data-testid": "product-item-id-11023115669--overlay-link",
+"aria-labelledby": "_R_2qlr9brj95ubt5sqiv9fdivbH1_", "target": "_self", "rel": "noreferrer"}
+eigener Text: ''
+Eltern-1 Text: '1'
+Eltern-2 Text: '1\n\nPrada\n\nGut\n\n35,00\xa0€\n37,45\xa0€\ninkl.'
+HTML: <div class="NoC3Da_new-item-box__container" data-testid="product-item-id-11023115669"><div
+class="u-position-relative u-min-height-none u-flex-auto NoC3Da_new-item-box__image-container"><div
+class="NoC3Da_new-item-box__image"><div class="web_ui__Image__image web_ui__Image__cover
+web_ui__Image__portrait web_ui__Image__rounded web_ui__Image__scaled web_ui__Image__ratio"
+style="background-color:#CFCECD" data-testid="product-item-id-11023115669--image"><img src="https://image
+s1.vinted.net/t/01_010e3_Rhsnx65g9ApPR2W1ecYaEiqu/310x430/024a131d.webp?s=4daaf92413abcc10c55f0f2ba43da08
+ce67dfc11" alt="Börse, Marke: Prada, Zustand: Gut, 35.00 €, 37.45 €" class="web_ui__Image__content" data-
+testid="product-item-id-11023115669--image--img"></div></div><a
+href="/items/11023115669-borse?referrer=catalog" class="NoC3Da_new-item-box__overlay NoC3Da_new-item-
+box__overlay--clickable" data-testid="product-ite
+-- Artikel 2 --
+attrs: {"href": "/items/11023092264-prada-shirt?referrer=catalog", "class": "NoC3Da_new-item-box__overlay
+NoC3Da_new-item-box__overlay--clickable", "data-testid": "product-item-id-11023092264--overlay-link",
+"aria-labelledby": "_R_4qlr9brj95ubt5sqiv9fdivbH1_", "target": "_self", "rel": "noreferrer"}
+eigener Text: ''
+Eltern-1 Text: ''
+Eltern-2 Text: 'Prada\n\nL · Sehr gut\n\n50,00\xa0€\n53,20\xa0€\ninkl.'
+HTML: <div class="NoC3Da_new-item-box__container" data-testid="product-item-id-11023092264"><div
+class="u-position-relative u-min-height-none u-flex-auto NoC3Da_new-item-box__image-container"><div
+class="NoC3Da_new-item-box__image"><div class="web_ui__Image__image web_ui__Image__cover
+web_ui__Image__portrait web_ui__Image__rounded web_ui__Image__scaled web_ui__Image__ratio"
+style="background-color:#C4C2C2" data-testid="product-item-id-11023092264--image"><img src="https://image
+s1.vinted.net/t/03_00847_wU5Ngje4UrUowDFiYajek9ke/310x430/10d44273.webp?s=c568cd85b90ddb9e002403773794160
+bc75cc2c6" alt="Prada Shirt, Marke: Prada, Zustand: Sehr gut, Größe: L, 50.00 €, 53.20 €"
+class="web_ui__Image__content" data-testid="product-item-id-11023092264--image--img"></div></div><a
+href="/items/11023092264-prada-shirt?referrer=catalog" class="NoC3Da_new-item-box__overlay NoC3Da_new-
+item-box__overlay--clickabl
+-- Artikel 3 --
+attrs: {"href": "/items/11023092177-prada-schnurschuhe-lackleder?referrer=catalog", "class": "NoC3Da_new-
+item-box__overlay NoC3Da_new-item-box__overlay--clickable", "data-testid": "product-item-id-11023092177--
+overlay-link", "aria-labelledby": "_R_6qlr9brj95ubt5sqiv9fdivbH1_", "target": "_self", "rel":
+"noreferrer"}
+eigener Text: ''
+Eltern-1 Text: ''
+Eltern-2 Text: 'Prada\n\n38.5 · Gut\n\n70,00\xa0€\n74,20\xa0€\ninkl.'
+HTML: <div class="NoC3Da_new-item-box__container" data-testid="product-item-id-11023092177"><div
+class="u-position-relative u-min-height-none u-flex-auto NoC3Da_new-item-box__image-container"><div
+class="NoC3Da_new-item-box__image"><div class="web_ui__Image__image web_ui__Image__cover
+web_ui__Image__portrait web_ui__Image__rounded web_ui__Image__scaled web_ui__Image__ratio"
+style="background-color:#C8C8CA" data-testid="product-item-id-11023092177--image"><img src="https://image
+s1.vinted.net/t/03_004cc_SnWaRtqC6EgaRp7pLRWKHB5T/310x430/3e19a8af.webp?s=b70630658ee5fdd9a4157e0a93affd0
+22bd14da6" alt="Prada Schnürschuhe Lackleder, Marke: Prada, Zustand: Gut, Größe: 38.5, 70.00 €, 74.20 €"
+class="web_ui__Image__content" data-testid="product-item-id-11023092177--image--img"></div></div><a
+href="/items/11023092177-prada-schnurschuhe-lackleder?referrer=catalog" class="NoC3Da_new-item-
+box__overlay NoC3Da
+== accessories Gucci | URL: https://www.vinted.de/catalog?search_text=Gucci&order=newest_first&price_to=100 | Titel: Artikel | Vinted ==
+Body: Weiter zum Inhalt | Katalog | Registrieren | Einloggen | Artikel verkaufen | DE | Damen | Herren |
+Designerartikel | Kinder | Home | Elektronik | Bücher & andere Medien | Hobby- & Sammlerartikel | Sport |
+Werbung | ‌ |  | Artikel | Kategorie | Größe | Marke | Zustand | Farbe | Preis | Material | Sor
+Artikel-Links: 156
+-- Artikel 1 --
+attrs: {"href": "/items/11023125609-gucci-bloom-parfumflasche-leer-nur-deko?referrer=catalog", "class":
+"NoC3Da_new-item-box__overlay NoC3Da_new-item-box__overlay--clickable", "data-testid": "product-item-
+id-11023125609--overlay-link", "aria-labelledby": "_R_2qlr9brj95ubt5sqiv9fdivbH1_", "target": "_self",
+"rel": "noreferrer"}
+eigener Text: ''
+Eltern-1 Text: '1'
+Eltern-2 Text: '1\n\nGucci\n\nSehr gut\n\n8,00\xa0€\n9,10\xa0€\ninkl.'
+HTML: <div class="NoC3Da_new-item-box__container" data-testid="product-item-id-11023125609"><div
+class="u-position-relative u-min-height-none u-flex-auto NoC3Da_new-item-box__image-container"><div
+class="NoC3Da_new-item-box__image"><div class="web_ui__Image__image web_ui__Image__cover
+web_ui__Image__portrait web_ui__Image__rounded web_ui__Image__scaled web_ui__Image__ratio"
+style="background-color:#E8E1DA" data-testid="product-item-id-11023125609--image"><img src="https://image
+s1.vinted.net/t/05_01838_pQc3TqCNEETh1JtkxVqMStwx/310x430/610f3772.webp?s=327e8b35111b811a6cbdc37d6b0d7bd
+14123184b" alt="Gucci bloom Parfumflasche (leer nur Deko), Marke: Gucci, Zustand: Sehr gut, 8.00 €, 9.10
+€" class="web_ui__Image__content" data-testid="product-item-id-11023125609--image--img"></div></div><a
+href="/items/11023125609-gucci-bloom-parfumflasche-leer-nur-deko?referrer=catalog" class="NoC3Da_new-
+item-box__
+-- Artikel 2 --
+attrs: {"href": "/items/11023124080-gucci-sandalo?referrer=catalog", "class": "NoC3Da_new-item-
+box__overlay NoC3Da_new-item-box__overlay--clickable", "data-testid": "product-item-id-11023124080--
+overlay-link", "aria-labelledby": "_R_4qlr9brj95ubt5sqiv9fdivbH1_", "target": "_self", "rel":
+"noreferrer"}
+eigener Text: ''
+Eltern-1 Text: '3'
+Eltern-2 Text: '3\n\nGucci\n\n37 · Sehr gut\n\n100,00\xa0€\n105,70\xa0€\ninkl.'
+HTML: <div class="NoC3Da_new-item-box__container" data-testid="product-item-id-11023124080"><div
+class="u-position-relative u-min-height-none u-flex-auto NoC3Da_new-item-box__image-container"><div
+class="NoC3Da_new-item-box__image"><div class="web_ui__Image__image web_ui__Image__cover
+web_ui__Image__portrait web_ui__Image__rounded web_ui__Image__scaled web_ui__Image__ratio"
+style="background-color:#D7D4D0" data-testid="product-item-id-11023124080--image"><img src="https://image
+s1.vinted.net/t/04_008bd_vFDJGEz6A52W8dJ1GfguJ1HE/310x430/0bd18ce1.webp?s=3be32a1e2125ac609b672b5b900d832
+2da932f50" alt="Gucci sandalo, Marke: Gucci, Zustand: Sehr gut, Größe: 37, 100.00 €, 105.70 €"
+class="web_ui__Image__content" data-testid="product-item-id-11023124080--image--img"></div></div><a
+href="/items/11023124080-gucci-sandalo?referrer=catalog" class="NoC3Da_new-item-box__overlay NoC3Da_new-
+item-box__overlay--c
+-- Artikel 3 --
+attrs: {"href": "/items/11023113222-profumo-gucci-memoire-dune-odeur-50ml-edp?referrer=catalog", "class":
+"NoC3Da_new-item-box__overlay NoC3Da_new-item-box__overlay--clickable", "data-testid": "product-item-
+id-11023113222--overlay-link", "aria-labelledby": "_R_6qlr9brj95ubt5sqiv9fdivbH1_", "target": "_self",
+"rel": "noreferrer"}
+eigener Text: ''
+Eltern-1 Text: ''
+Eltern-2 Text: 'Gucci\n\nNeu, mit Etikett\n\n75,00\xa0€\n79,45\xa0€\ninkl.'
+HTML: <div class="NoC3Da_new-item-box__container" data-testid="product-item-id-11023113222"><div
+class="u-position-relative u-min-height-none u-flex-auto NoC3Da_new-item-box__image-container"><div
+class="NoC3Da_new-item-box__image"><div class="web_ui__Image__image web_ui__Image__cover
+web_ui__Image__portrait web_ui__Image__rounded web_ui__Image__scaled web_ui__Image__ratio"
+style="background-color:#D1D8D4" data-testid="product-item-id-11023113222--image"><img src="https://image
+s1.vinted.net/t/05_00f5d_mBkT9xcpnc9xQLmy7NppqfMb/310x430/d4c851cc.webp?s=2bfd4c708f4d9bd0c05388eb02da610
+858874d15" alt="Profumo Gucci Memoire d‘une odeur 50ml edp, Marke: Gucci, Zustand: Neu, mit Etikett,
+75.00 €, 79.45 €" class="web_ui__Image__content" data-testid="product-item-id-11023113222--image--
+img"></div></div><a href="/items/11023113222-profumo-gucci-memoire-dune-odeur-50ml-edp?referrer=catalog"
+class="NoC3Da_n
