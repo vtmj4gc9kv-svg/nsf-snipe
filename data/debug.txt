@@ -1,9 +1,9 @@
 {
- "neu_gesehen": 155,
- "ok_mythic": 1,
- "ok_normal": 12,
- "ok_rare": 5,
- "x_brand": 23,
- "x_keyword": 113,
- "x_size": 1
+ "neu_gesehen": 121,
+ "ok_mythic": 2,
+ "ok_normal": 5,
+ "ok_rare": 1,
+ "x_brand": 18,
+ "x_keyword": 93,
+ "x_size": 2
 }
