@@ -1,43 +1,99 @@
-import contextlib, io, json, random, textwrap, time
+import contextlib, io, json, random, re, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import vinted_bot as b
 import vinted_server as server
 
-DBG = []
+VERSION = 2
+EXTRA = {
+    "clothing": ["cardigan", "knit", "jumper", "crewneck"],
+    "accessories": ["börse", "borse", "purse", "täschchen", "portmonee"],
+}
+STATS = {}
 
-def add(label, value, width=105):
-    text = f"{label}: {value}"
-    DBG.extend(textwrap.wrap(text, width) or [label + ":"])
+JS = r"""() => {
+  const re = /^product-item-id-\d+$/;
+  const out = [];
+  for (const a of document.querySelectorAll('a[href*="/items/"]')) {
+    let el = a;
+    while (el && !re.test((el.dataset && el.dataset.testid) || '')) el = el.parentElement;
+    if (!el) continue;
+    const img = el.querySelector('img[alt]');
+    out.push({href: a.getAttribute('href') || '', alt: img ? img.getAttribute('alt') : '', text: el.innerText || ''});
+  }
+  return out;
+}"""
 
-def explain(page, cat, brand, n=3):
+
+def count(key):
+    STATS[key] = STATS.get(key, 0) + 1
+
+
+def get_cond(alt, text):
+    m = re.search(r"Zustand:\s*(.+?)(?:,\s*Größe:|,\s*\d[\d.]*\s*€|$)", alt)
+    raw = m.group(1) if m else text
+    return b.parse_condition(raw.replace(",", ""))
+
+
+def evaluate_item(cat, brand, it):
+    c = b.CATEGORIES[cat]
+    alt, text = it["alt"] or "", it["text"] or ""
+    title = re.split(r",\s*(?:Marke|Brand)\s*:", alt)[0].strip() or text.strip().split("\n")[0]
+    bm = re.search(r"Marke:\s*(.+?),\s*(?:Zustand|Größe|\d)", alt)
+    item_brand = (bm.group(1) if bm else text.strip().split("\n")[0]).lower()
+    if not any(re.search(rf"(?<!\w){re.escape(a)}(?!\w)", item_brand) for a in b.BRANDS[brand]):
+        return "x_brand", None
+    tl = title.lower()
+    if not any(k in tl for k in c["keywords"] + EXTRA[cat]):
+        return "x_keyword", None
+    if cat == "clothing" and any(k in tl for k in b.ACCESSORY_WORDS):
+        return "x_accessory_word", None
+    sm = re.search(r"Größe:\s*([^,]+)", alt) or re.search(r"^\s*(.+?)\s*·", text, re.M)
+    size = sm.group(1).strip() if sm else ""
+    if c["sizes"]:
+        m2 = re.search(r"\b(XXS|XS|S|M|L|XL)\b", size.upper())
+        if not m2 or m2.group(1) not in c["sizes"]:
+            return "x_size", None
+        size = m2.group(1)
+    cond = get_cond(alt, text)
+    price = b.parse_price(alt) or b.parse_price(text)
+    if cond is None or price is None:
+        return "x_cond_or_price_missing", None
+    rarity = b.classify(cat, price, cond)
+    if not rarity:
+        return "x_rarity", None
+    return "ok_" + rarity, {"category": cat, "rarity": rarity, "brand": brand, "title": title[:100],
+                            "size": size, "condition": cond, "price": price}
+
+
+def scan_brand2(page, cat, brand, seen, notify_ok):
     c = b.CATEGORIES[cat]
     page.goto(f"{b.BASE_URL}/catalog?search_text={b.quote_plus(brand)}&order=newest_first&price_to={c['max']}", wait_until="domcontentloaded")
     try:
-        page.wait_for_selector('a[href*="/items/"]', timeout=15000)
+        page.click("#onetrust-accept-btn-handler", timeout=1500)
     except Exception:
-        DBG.append(f"{cat} {brand}: keine Artikel gefunden")
+        pass
+    try:
+        page.wait_for_selector('[data-testid^="product-item-id-"] img', timeout=15000)
+    except Exception:
+        print(f"No items for {brand} (keine Karten)")
         return
-    page.wait_for_timeout(4000)
-    DBG.append(f"== {cat} {brand} | URL: {page.url} | Titel: {page.title()} ==")
-    add("Body", page.inner_text("body")[:250].replace("\n", " | "))
-    links = page.query_selector_all('a[href*="/items/"]')
-    DBG.append(f"Artikel-Links: {len(links)}")
-    for i, link in enumerate(links[:n], 1):
-        info = link.evaluate("""el => {
-            const p = el.parentElement, g = p ? p.parentElement : null;
-            const attrs = {};
-            for (const a of el.attributes) attrs[a.name] = a.value.slice(0, 150);
-            return {attrs: attrs, own: el.innerText.slice(0, 120),
-                    p1: p ? p.innerText.slice(0, 150) : "", p2: g ? g.innerText.slice(0, 150) : "",
-                    html: (g || p || el).outerHTML.slice(0, 900)};
-        }""")
-        DBG.append(f"-- Artikel {i} --")
-        add("attrs", json.dumps(info["attrs"], ensure_ascii=False))
-        add("eigener Text", repr(info["own"]))
-        add("Eltern-1 Text", repr(info["p1"]))
-        add("Eltern-2 Text", repr(info["p2"]))
-        add("HTML", info["html"])
+    for it in page.evaluate(JS):
+        href = it["href"]
+        m = re.search(r"/items/(\d+)", href)
+        if not m or m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        count("neu_gesehen")
+        status, hit = evaluate_item(cat, brand, it)
+        count(status)
+        if hit:
+            path = href.split("?")[0]
+            hit["url"] = path if path.startswith("http") else b.BASE_URL + path
+            server.add_hit(hit)
+            if notify_ok and hit["rarity"] in ("mythic", "rare"):
+                b.notify(hit)
+
 
 DATA = Path("data")
 DATA.mkdir(exist_ok=True)
@@ -48,6 +104,8 @@ first = not b.SEEN_FILE.exists()
 raw = {} if first else json.loads(b.SEEN_FILE.read_text())
 if isinstance(raw, list):
     raw = {"clothing": raw}
+if raw.get("_v") != VERSION:
+    raw, first = {}, True
 seen_by = {cat: set(raw.get(cat, [])) for cat in b.CATEGORIES}
 quiet = {cat: first or cat not in raw for cat in b.CATEGORIES}
 old_ids = sum(len(v) for v in seen_by.values())
@@ -62,20 +120,20 @@ with sync_playwright() as p:
             for brand in cfg["brands"]:
                 total += 1
                 try:
-                    b.scan_brand(page, cat, brand, seen_by[cat], not quiet[cat])
+                    scan_brand2(page, cat, brand, seen_by[cat], not quiet[cat])
                 except Exception as e:
                     print(f"No items for {brand} (error: {e})")
                 time.sleep(random.uniform(2, 4))
-    explain(page, "clothing", "Prada")
-    explain(page, "accessories", "Gucci")
     browser.close()
-(DATA / "debug.txt").write_text("\n".join(DBG))
+(DATA / "debug.txt").write_text(json.dumps(STATS, indent=1, sort_keys=True))
 blocked = buf.getvalue().count("No items for")
 hits = json.loads(HITS.read_text()) if HITS.exists() else []
 cut = time.time() - 3 * 86400
 HITS.write_text(json.dumps([h for h in hits if h["ts"] > cut]))
 (DATA / "status.json").write_text(json.dumps({"last_run": int(time.time()), "blocked": blocked, "total": total}))
-b.SEEN_FILE.write_text(json.dumps({c: sorted(v)[-20000:] for c, v in seen_by.items()}))
+out = {c: sorted(v)[-20000:] for c, v in seen_by.items()}
+out["_v"] = VERSION
+b.SEEN_FILE.write_text(json.dumps(out))
 new_ids = sum(len(v) for v in seen_by.values()) - old_ids
 new_hits = sum(1 for h in hits if h["ts"] >= t0)
 print(f"scanned {total}, blocked {blocked}, new ids {new_ids}, new hits {new_hits}, in list {len(hits)}")
