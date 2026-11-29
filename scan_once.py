@@ -1,4 +1,4 @@
-import contextlib, io, json, random, re, time
+import contextlib, io, json, random, textwrap, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import vinted_bot as b
@@ -6,32 +6,38 @@ import vinted_server as server
 
 DBG = []
 
-def explain(page, cat, brand, n=8):
+def add(label, value, width=105):
+    text = f"{label}: {value}"
+    DBG.extend(textwrap.wrap(text, width) or [label + ":"])
+
+def explain(page, cat, brand, n=3):
     c = b.CATEGORIES[cat]
     page.goto(f"{b.BASE_URL}/catalog?search_text={b.quote_plus(brand)}&order=newest_first&price_to={c['max']}", wait_until="domcontentloaded")
     try:
         page.wait_for_selector('a[href*="/items/"]', timeout=15000)
     except Exception:
-        DBG.append(f"{cat} {brand}: keine Artikel gefunden (Seite: {page.title()})")
+        DBG.append(f"{cat} {brand}: keine Artikel gefunden")
         return
+    page.wait_for_timeout(4000)
+    DBG.append(f"== {cat} {brand} | URL: {page.url} | Titel: {page.title()} ==")
+    add("Body", page.inner_text("body")[:250].replace("\n", " | "))
     links = page.query_selector_all('a[href*="/items/"]')
-    DBG.append(f"== {cat} {brand}: {len(links)} Artikel auf der Seite ==")
-    for link in links[:n]:
-        attr = link.get_attribute("title") or ""
-        card = link.evaluate_handle("""el => el.closest('[data-testid^="product-item"]') || el""").as_element()
-        text = attr + " " + (card.inner_text() if card else "")
-        title = attr.split(", Marke:")[0].split(", Brand:")[0].strip() or text.strip().split("\n")[0]
-        item_brand = b.field(text, "Marke") or b.field(text, "Brand") or title
-        brand_ok = any(re.search(rf"(?<!\w){re.escape(a)}(?!\w)", item_brand.lower()) for a in b.BRANDS[brand])
-        kw_ok = any(k in title.lower() for k in c["keywords"])
-        size_raw = b.field(text, "Größe") or b.field(text, "Size")
-        sm = re.search(r"\b(XXS|XS|S|M|L|XL)\b", size_raw.upper())
-        size_ok = True if not c["sizes"] else bool(sm and sm.group(1) in c["sizes"])
-        cond = b.parse_condition(b.field(text, "Zustand") or b.field(text, "Condition") or text)
-        price = b.parse_price(attr) or b.parse_price(text)
-        rarity = b.classify(cat, price, cond) if price is not None else None
-        DBG.append(f"ATTR: {attr[:200]!r}")
-        DBG.append(f"  Marke={item_brand!r} brand_ok={brand_ok} kw_ok={kw_ok} Groesse={size_raw!r} size_ok={size_ok} Zustand={cond} Preis={price} -> {rarity}")
+    DBG.append(f"Artikel-Links: {len(links)}")
+    for i, link in enumerate(links[:n], 1):
+        info = link.evaluate("""el => {
+            const p = el.parentElement, g = p ? p.parentElement : null;
+            const attrs = {};
+            for (const a of el.attributes) attrs[a.name] = a.value.slice(0, 150);
+            return {attrs: attrs, own: el.innerText.slice(0, 120),
+                    p1: p ? p.innerText.slice(0, 150) : "", p2: g ? g.innerText.slice(0, 150) : "",
+                    html: (g || p || el).outerHTML.slice(0, 900)};
+        }""")
+        DBG.append(f"-- Artikel {i} --")
+        add("attrs", json.dumps(info["attrs"], ensure_ascii=False))
+        add("eigener Text", repr(info["own"]))
+        add("Eltern-1 Text", repr(info["p1"]))
+        add("Eltern-2 Text", repr(info["p2"]))
+        add("HTML", info["html"])
 
 DATA = Path("data")
 DATA.mkdir(exist_ok=True)
