@@ -1,4 +1,5 @@
-import contextlib, io, json, random, re, time
+import contextlib, io, json, os, random, re, time
+import requests
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import vinted_bot as b
@@ -23,6 +24,19 @@ JS = r"""() => {
   }
   return out;
 }"""
+
+
+def push(hit):
+    topic = os.environ.get("NTFY_TOPIC", "")
+    if not topic:
+        return
+    msg = f"{hit['brand']}: {hit['title']}\n{hit['price']:.2f} EUR, Gr. {hit['size'] or '-'}"
+    try:
+        requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"),
+                      headers={"Title": "MYTHIC " + hit["category"], "Click": hit["url"],
+                               "Priority": "high", "Tags": "star"}, timeout=10)
+    except Exception as e:
+        print("ntfy-Fehler:", e)
 
 
 def count(key):
@@ -91,8 +105,8 @@ def scan_brand2(page, cat, brand, seen, notify_ok):
             path = href.split("?")[0]
             hit["url"] = path if path.startswith("http") else b.BASE_URL + path
             server.add_hit(hit)
-            if notify_ok and hit["rarity"] in ("mythic", "rare"):
-                b.notify(hit)
+            if notify_ok and hit["rarity"] == "mythic":
+                push(hit)
 
 
 DATA = Path("data")
