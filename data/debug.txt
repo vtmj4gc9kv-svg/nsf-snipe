@@ -1,1 +1,4 @@
-{}
+{
+ "neu_gesehen": 4,
+ "x_keyword": 4
+}
