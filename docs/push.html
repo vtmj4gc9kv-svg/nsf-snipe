@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Notifications</title>
+<style>
+body{margin:0;padding:24px 16px;background:#0d0d12;color:#f1f1f5;font:16px/1.4 system-ui,sans-serif}
+button{font:inherit;border:0;border-radius:10px;padding:12px 16px;background:#b86bff;color:#0d0d12;font-weight:600;margin:6px 6px 6px 0}
+textarea{width:100%;height:150px;background:#17171f;color:#f1f1f5;border:1px solid #262633;border-radius:10px;padding:10px;font:12px monospace}
+a{color:#b86bff}
+</style>
+</head>
+<body>
+<h1>Notifications</h1>
+<p id="state">Tap the button to allow notifications on this device.</p>
+<button id="go">Enable notifications</button>
+<p>Code for this device:</p>
+<textarea id="code" readonly></textarea>
+<button id="copy">Copy code</button>
+<p><a href="./">Back</a></p>
+<script>
+const PUB = 'BHtgrmkbEuW_9qsTgujBocGcR2sIX-WodmTqEWW2UQsyiQLyC-itlbaPA2gBZ3PUItieFWPDzl_DqOEFpbcrppk';
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function enable() {
+  try {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+      $('state').textContent = 'Push is not available here. Add this app to the Home Screen first (Share, then Add to Home Screen) and open it from there. Needs iOS 16.4 or newer.';
+      return;
+    }
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { $('state').textContent = 'Permission: ' + perm; return; }
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(PUB) });
+    $('code').value = JSON.stringify(sub);
+    $('state').textContent = 'Done. Copy the code below and add it to GitHub.';
+  } catch (e) { $('state').textContent = 'Error: ' + e; }
+}
+$('go').onclick = enable;
+$('copy').onclick = () => { $('code').select(); document.execCommand('copy'); $('state').textContent = 'Copied.'; };
+</script>
+</body>
+</html>
