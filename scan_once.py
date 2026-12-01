@@ -26,17 +26,39 @@ JS = r"""() => {
 }"""
 
 
-def push(hit):
-    topic = os.environ.get("NTFY_TOPIC", "")
-    if not topic:
+def send_webpush(title, body, url):
+    key = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+    subs = [os.environ.get(f"PUSH_SUB_{i}", "").strip() for i in range(1, 5)]
+    subs = [x for x in subs if x]
+    if not key or not subs:
+        count("push_ohne_konfiguration")
         return
-    msg = f"{hit['brand']}: {hit['title']}\n{hit['price']:.2f} EUR, Gr. {hit['size'] or '-'}"
     try:
-        requests.post(f"https://ntfy.sh/{topic}", data=msg.encode("utf-8"),
-                      headers={"Title": "MYTHIC " + hit["category"], "Click": hit["url"],
-                               "Priority": "high", "Tags": "star"}, timeout=10)
+        from pywebpush import webpush
     except Exception as e:
-        print("ntfy-Fehler:", e)
+        STATS["push_fehler_import"] = repr(e)[:150]
+        return
+    payload = json.dumps({"title": title, "body": body, "url": url})
+    for sub in subs:
+        try:
+            webpush(subscription_info=json.loads(sub), data=payload, vapid_private_key=key,
+                    vapid_claims={"sub": "https://github.com/vtmj4gc9kv-svg/nsf-snipe"}, ttl=3600)
+            count("push_ok")
+        except Exception as e:
+            count("push_fehler")
+            STATS["push_letzter_fehler"] = repr(e)[:200]
+
+
+def push(hit):
+    body = f"{hit['brand']}: {hit['title']}\n{hit['price']:.2f} EUR, Gr. {hit['size'] or '-'}"
+    send_webpush("MYTHIC " + hit["category"], body, hit["url"])
+    topic = os.environ.get("NTFY_TOPIC", "")
+    if topic:
+        try:
+            requests.post(f"https://ntfy.sh/{topic}", data=("MYTHIC " + hit["category"] + " - " + body).encode("utf-8"),
+                          headers={"Click": hit["url"]}, timeout=10)
+        except Exception as e:
+            print("ntfy-Fehler:", e)
 
 
 def count(key):
@@ -107,6 +129,13 @@ def scan_brand2(page, cat, brand, seen, notify_ok):
             server.add_hit(hit)
             if notify_ok and hit["rarity"] == "mythic":
                 push(hit)
+
+
+if os.environ.get("PUSH_TEST") == "true":
+    Path("data").mkdir(exist_ok=True)
+    send_webpush("NSF Snipebot", "Test-Push funktioniert", "https://vtmj4gc9kv-svg.github.io/nsf-snipe/")
+    Path("data/debug.txt").write_text(json.dumps(STATS, indent=1, sort_keys=True))
+    raise SystemExit(0)
 
 
 DATA = Path("data")
