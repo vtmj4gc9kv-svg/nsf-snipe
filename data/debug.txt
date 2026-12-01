@@ -1,5 +1,5 @@
 {
- "neu_gesehen": 7,
- "ok_mythic": 1,
- "x_keyword": 6
+ "neu_gesehen": 5,
+ "ok_normal": 1,
+ "x_keyword": 4
 }
