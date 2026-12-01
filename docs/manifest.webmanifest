@@ -1,0 +1,9 @@
+{
+  "name": "NSF Snipebot",
+  "short_name": "NSF Snipebot",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0d12",
+  "theme_color": "#0d0d12"
+}
