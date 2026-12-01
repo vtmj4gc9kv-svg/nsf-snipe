@@ -1,5 +1,4 @@
 {
- "neu_gesehen": 4,
- "x_brand": 2,
- "x_keyword": 2
+ "neu_gesehen": 2,
+ "x_brand": 2
 }
