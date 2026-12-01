@@ -1,1 +1,5 @@
-{}
+{
+ "neu_gesehen": 16,
+ "ok_normal": 11,
+ "x_keyword": 5
+}
