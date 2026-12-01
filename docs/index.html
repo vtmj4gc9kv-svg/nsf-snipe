@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0d0d12">
+<meta name="theme-color" content="#0d0d12"><link rel="manifest" href="manifest.webmanifest">
 <title>NSF Snipebot</title>
 <style>
 :root{color-scheme:dark;--bg:#0d0d12;--card:#17171f;--bd:#262633;--tx:#f1f1f5;--mu:#8a8a9a;--normal:#9aa4b2;--rare:#4da3ff;--mythic:#b86bff}
@@ -54,7 +54,7 @@ const ago = ts => { const s = Date.now() / 1000 - ts; return s < 60 ? 'just now'
 
 function home() {
   cat = null;
-  $('#app').innerHTML = `<h1>NSF <span>Snipebot</span></h1><div class="sub" id="conn">Choose a category</div>
+  $('#app').innerHTML = `<h1>NSF <span>Snipebot</span></h1><div class="sub" id="conn">Choose a category</div><div class="sub"><a href="push.html" style="color:#b86bff">Enable notifications</a></div>
     <button class="big" data-c="clothing"><b>Clothing</b><small>Sweaters, jackets, vests, hoodies, long-sleeves</small></button>
     <button class="big" data-c="accessories"><b>Accessories</b><small>Bags, wallets, belts, scarves</small></button>`;
   document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => choose(b.dataset.c));
