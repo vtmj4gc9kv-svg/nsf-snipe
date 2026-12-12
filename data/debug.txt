@@ -1,7 +1,6 @@
 {
- "neu_gesehen": 517,
- "ok_normal": 3,
- "x_brand": 442,
- "x_keyword": 69,
- "x_size": 3
+ "neu_gesehen": 512,
+ "x_brand": 444,
+ "x_keyword": 66,
+ "x_size": 2
 }
