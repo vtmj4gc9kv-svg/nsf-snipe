@@ -2,6 +2,6 @@
  "neu_gesehen": 533,
  "ok_normal": 3,
  "ok_rare": 3,
- "x_brand": 442,
- "x_keyword": 85
+ "x_brand": 448,
+ "x_keyword": 79
 }
