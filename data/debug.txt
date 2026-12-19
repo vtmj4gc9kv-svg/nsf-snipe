@@ -1,1 +1,12 @@
-{}
+{
+ "neu_gesehen": 2398,
+ "ok_mythic": 4,
+ "ok_normal": 49,
+ "ok_rare": 14,
+ "push_fehler": 4,
+ "push_letzter_fehler": "VapidException(\"Missing 'sub' from claims. 'sub' is your admin email as a mailto: link.\")",
+ "x_accessory_word": 3,
+ "x_brand": 1531,
+ "x_keyword": 786,
+ "x_size": 11
+}
